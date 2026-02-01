@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Acorda Brasil</title>
+    <link rel="icon" type="image/png" href="bandeira.png">
+    <link rel="preload" as="image" href="bandeira.png">
+    <link rel="preload" as="image" href="people.webp">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brazil: {
+                            green: '#009c3b',
+                            yellow: '#ffdf00',
+                            blue: '#002776',
+                            white: '#ffffff'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        body { 
+            font-family: 'Roboto', sans-serif; 
+            background-color: #f3faf3; /* verde leve */
+            color: #333;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none; /* App feel: no text selection */
+            overflow: hidden; /* Prevent body scroll */
+            height: 100vh;
+            width: 100vw;
+        }
+        
+        /* App Container for Mobile View */
+        .app-container {
+            max-width: none;
+            margin: 0;
+            height: 100%;
+            background: #f0f2f5;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            box-shadow: none;
+        }
+
+        /* Hide all Scrollbars but allow scroll functionality */
+        *::-webkit-scrollbar {
+            display: none;
+        }
+        * {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .scrollable-content {
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        /* Floating Input Styles */
+        .floating-input {
+            transition: all 0.2s;
+            border-bottom: none;
+            background: transparent;
+        }
+        .floating-input:focus { }
+        .floating-input:focus ~ label,
+        .floating-input:not(:placeholder-shown) ~ label {
+            transform: translateY(-1.25rem) scale(0.85);
+            color: #009c3b; /* Brazil Green */
+            font-weight: 600;
+        }
+
+        /* Profile Upload Icon Style */
+        .profile-upload-container {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            margin: 0 auto;
+        }
+        .profile-upload {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            overflow: hidden;
+            background: white;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .profile-upload:active {
+            transform: scale(0.95);
+        }
+        .profile-upload img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* Camera Icon Overlay */
+        .camera-icon {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            background: #009c3b;
+            color: white;
+            border-radius: 50%;
+            padding: 6px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        /* Community Background */
+        .community-bg {
+            position: absolute;
+            inset: 0;
+            background-image: url('./people.webp');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.15;
+            z-index: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container" id="app">
+        <!-- Content injected by app.js -->
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
